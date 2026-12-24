@@ -1,8 +1,7 @@
 import React, {useEffect, useRef} from "react";
 import * as PIXI from "pixi.js";
-import classNames from "classnames";
 
-export function createStage({appRef}) {
+export function createStage({appRef, onSnowArea, setApp}) {
   useEffect(() => {
     if (!appRef) return;
     let app;
@@ -17,6 +16,7 @@ export function createStage({appRef}) {
       });
 
       appRef.current.appendChild(app.canvas);
+      setApp?.(app);
 
       const appwidth = app.screen.width;
       const appheight = app.screen.height;
@@ -25,17 +25,14 @@ export function createStage({appRef}) {
       const snowHeight = (appheight / 3) * 2;
 
       //snow
-      const snow = new PIXI.Graphics();
-      snow
-        .moveTo(0, snowTop + 40)
-        .bezierCurveTo(appwidth * 0.2, snowTop - 30, appwidth * 0.3, snowTop + 70, appwidth * 0.5, snowTop + 20)
-        .bezierCurveTo(appwidth * 0.7, snowTop - 40, appwidth * 0.8, snowTop + 60, appwidth, snowTop + 10)
-        .lineTo(appwidth, appheight)
-        .lineTo(0, appheight)
-        .closePath()
-        .fill(0xe0eaf9);
+      const snowBounds = {
+        x: 0,
+        y: appheight / 3,
+        width: appwidth,
+        height: (appheight / 3) * 2,
+      };
 
-      app.stage.addChild(snow);
+      onSnowArea?.(snowBounds);
 
       // atlas
       const atlas = await PIXI.Assets.load("/assets/snowman-atlas.png");
@@ -47,8 +44,8 @@ export function createStage({appRef}) {
       });
 
       const snowdrifts = [
-        {x: 0, y: -0.2, width: 1},
-        {x: -0.4, y: 0.1, width: 1.4},
+        {x: 0, y: -0.1, width: 1},
+        {x: -0.4, y: 0.2, width: 1.4},
       ];
 
       snowdrifts.forEach(({x, y, width}) => {
@@ -56,10 +53,10 @@ export function createStage({appRef}) {
 
         drift.anchor.set(0);
 
-        const scale = (appwidth * width) / snowdriftTexture.width;
-        drift.scale.set(scale);
+        drift.position.set(snowBounds.x + snowBounds.width * x, snowBounds.y + snowBounds.height * y);
 
-        drift.position.set(appwidth * x, snowTop + snowHeight * y);
+        const scale = (snowBounds.width * width) / snowdriftTexture.width;
+        drift.scale.set(scale);
 
         app.stage.addChild(drift);
       });
