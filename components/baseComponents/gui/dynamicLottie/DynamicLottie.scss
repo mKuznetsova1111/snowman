@@ -1,0 +1,18 @@
+.dynamic-lottie {
+  @mixin mod($mod) {
+    @include modifier("dynamic-lottie", $mod) {
+      @content;
+    }
+  }
+  @mixin mods($mods...) {
+    @for $i from 0 to length($mods) {
+      .dynamic-lottie_#{nth($mods, $i + 1)} & {
+        @content;
+      }
+    }
+  }
+
+  svg * {
+    transform-origin: 0 0 !important;
+  }
+}

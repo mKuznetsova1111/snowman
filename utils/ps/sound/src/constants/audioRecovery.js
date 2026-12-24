@@ -1,0 +1,6 @@
+export const AUDIO_RECOVERY_VISIBLE_DELAY = 300;
+export const AUDIO_RECOVERY_SUSPEND_DELAY = 250;
+export const AUDIO_RECOVERY_OPERATION_TIMEOUT = 1200;
+export const AUDIO_RECOVERY_CLOCK_CHECK_DELAY = 300;
+export const AUDIO_RECOVERY_CLOCK_THRESHOLD = 0.02;
+export const AUDIO_UNLOCK_EVENTS = ["pointerdown", "keydown"];

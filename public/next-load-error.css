@@ -1,0 +1,10 @@
+/* Project-specific theme for public/next-load-error.html. */
+:root {
+  --next-error-bg: #b8e0ff;
+  --next-error-bg-gradient: linear-gradient(180deg, #7ec8ff 0%, #b8e0ff 45%, #e8f6ff 100%);
+  --next-error-card-bg: #fff;
+  --next-error-text: #1a3a5c;
+  --next-error-button: #1a8fe0;
+  --next-error-button-shadow: #0f6fad;
+  --next-error-font: Tahoma, Arial, sans-serif;
+}

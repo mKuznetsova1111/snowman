@@ -1,0 +1,19 @@
+@use "styles/base" as *;
+
+.form {
+  width: 350px; //TODO магическое число, чисто для ограничения ширины формы
+  display: flex;
+  flex-direction: column;
+  grid-gap: var(--form-gap, 10px);
+
+  &__title {
+  }
+  &__input {
+  }
+  &__phone {
+  }
+  &__checkbox {
+  }
+  &__button {
+  }
+}

@@ -1,0 +1,112 @@
+@use "sass:math";
+
+$switcherSize: 40px;
+
+.container {
+  --dbg-bg: rgba(30, 30, 30, 0.75);
+  --dbg-border: rgba(255, 255, 255, 0.12);
+  --dbg-text: #dcdcdc;
+  --dbg-accent: #ff6a6a;
+
+  position: fixed;
+  top: 2%;
+  left: 2%;
+  z-index: 100000;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  color: var(--dbg-text);
+  font-size: 9px;
+
+  background: rgba(15, 15, 15, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  pointer-events: auto;
+
+  &__toggle {
+    align-self: flex-start;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border: 1px solid var(--dbg-border);
+    border-radius: 6px;
+    background: var(--dbg-bg);
+    color: inherit;
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  &__debugButton {
+    border: 1px solid var(--dbg-border);
+    border-radius: 6px;
+    background: var(--dbg-bg);
+
+    padding: 6px 8px;
+    font-size: inherit;
+    line-height: 1;
+    position: relative;
+    opacity: 0.75;
+
+    &::after {
+      content: "DEBUG";
+      position: absolute;
+      top: 0;
+      right: 0;
+      font-size: 5px;
+      background: rgba(255, 77, 77, 0.18);
+      color: var(--dbg-accent);
+      font-weight: 600;
+      pointer-events: none;
+    }
+  }
+
+  &__switcher {
+    position: relative;
+    width: $switcherSize;
+    height: math.div($switcherSize, 2);
+    cursor: pointer;
+
+    &__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+    }
+
+    input {
+      display: none;
+    }
+
+    & input:checked + .container__slider {
+      background: #34c759;
+
+      &::before {
+        transform: translateX(100%);
+      }
+    }
+  }
+
+  &__slider {
+    position: absolute;
+    inset: 0;
+
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.25);
+    transition: 0.2s ease;
+
+    &::before {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      width: math.div($switcherSize, 2);
+      height: math.div($switcherSize, 2);
+
+      background: white;
+      transition: 0.2s ease;
+    }
+  }
+}

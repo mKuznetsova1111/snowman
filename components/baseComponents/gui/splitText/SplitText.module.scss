@@ -1,0 +1,22 @@
+@use "@styles/base" as *;
+
+.splitText {
+  @mixin mod($mod) {
+    @include modifier("splitText", $mod) {
+      @content;
+    }
+  }
+  @mixin mods($mods...) {
+    @for $i from 0 to length($mods) {
+      .splitText _#{nth($mods, $i + 1)} & {
+        @content;
+      }
+    }
+  }
+  display: var(--split-text-display, block);
+
+  & > * {
+    display: var(--split-text-span-display, inline-block);
+    margin: var(--split-text-span-margin, 0);
+  }
+}

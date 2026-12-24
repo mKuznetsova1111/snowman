@@ -1,0 +1,16 @@
+@use "@styles/base" as *;
+
+.copyWrapper {
+  @mixin mod($mod) {
+    @include modifier("copyWrapper", $mod) {
+      @content;
+    }
+  }
+  @mixin mods($mods...) {
+    @each $mod in $mods {
+      .copyWrapper_#{$mod} & {
+        @content;
+      }
+    }
+  }
+}

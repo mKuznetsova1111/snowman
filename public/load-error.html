@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Ошибка загрузки</title>
+    <style>
+      :root { --next-error-bg: #b8e0ff; --next-error-bg-gradient: linear-gradient(180deg, #7ec8ff 0%, #b8e0ff 45%, #e8f6ff 100%); --next-error-card-bg: #fff; --next-error-text: #1a3a5c; --next-error-button: #1a8fe0; --next-error-button-shadow: #0f6fad; --next-error-font: Tahoma, Arial, sans-serif; }
+      html, body { margin: 0; width: 100%; height: 100%; font-family: var(--next-error-font); background: var(--next-error-bg); }
+      .wrap { min-height: 100%; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; background: var(--next-error-bg-gradient); color: var(--next-error-text); }
+      .card { width: min(420px, 100%); box-sizing: border-box; padding: 28px 24px 24px; border-radius: 24px; background: var(--next-error-card-bg); box-shadow: 0 12px 40px rgba(26, 58, 92, .18); text-align: center; }
+      h1 { margin: 0 0 12px; font-size: 22px; line-height: 1.25; }
+      p { margin: 0 0 24px; font-size: 15px; line-height: 1.45; opacity: .85; }
+      button { border: 0; border-radius: 999px; padding: 14px 28px; color: #fff; background: var(--next-error-button); box-shadow: 0 6px 0 var(--next-error-button-shadow); font: 700 16px var(--next-error-font); cursor: pointer; }
+    </style>
+    <link rel="stylesheet" href="/load-error.css" />
+  </head>
+  <body>
+    <div class="wrap"><div class="card"><h1>Что-то пошло не так</h1><p>Не удалось загрузить игру.<br />Попробуйте перезапустить.</p><button id="reload" type="button">Перезапустить</button></div></div>
+    <script>
+      try {
+        var loadError = sessionStorage.getItem("__nextLoadError");
+        if (loadError) {
+          console.error("[load-error]", JSON.parse(loadError));
+          sessionStorage.removeItem("__nextLoadError");
+        }
+      } catch (error) {
+        console.error("[load-error]:failed-to-read", error);
+        try { sessionStorage.removeItem("__nextLoadError"); } catch (storageError) {}
+      }
+
+      document.getElementById("reload").onclick = function () {
+        var returnTo = new URLSearchParams(location.search).get("returnTo") || "/";
+        // Only allow an internal route from the guard.
+        if (returnTo.charAt(0) !== "/" || returnTo.indexOf("//") === 0) returnTo = "/";
+        location.href = returnTo;
+      };
+    </script>
+  </body>
+</html>

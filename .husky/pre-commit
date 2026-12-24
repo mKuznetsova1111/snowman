@@ -1,0 +1,2 @@
+npx lint-staged
+node utils/commit-utils/check-import-case.js

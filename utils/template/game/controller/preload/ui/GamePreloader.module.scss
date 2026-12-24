@@ -1,0 +1,53 @@
+.preloader {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: #000;
+
+  &__track {
+    overflow: hidden;
+    width: min(80%, 280px);
+    height: 8px;
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  &__fill {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #fff;
+    clip-path: inset(0 calc(100% - var(--progress, 0%)) 0 0);
+  }
+
+  &__shimmer {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 40%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.08) 35%,
+      rgba(0, 0, 0, 0.22) 50%,
+      rgba(0, 0, 0, 0.08) 65%,
+      transparent 100%
+    );
+    transform: translateX(-120%);
+    animation: preloaderShimmer 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes preloaderShimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+
+  60%,
+  100% {
+    transform: translateX(350%);
+  }
+}

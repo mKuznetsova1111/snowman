@@ -1,0 +1,54 @@
+.errorBoundary {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 0, #2a1418, #100c0d 58%);
+  color: #fff;
+}
+
+.errorBoundary__content {
+  width: min(100%, 520px);
+  padding: 36px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+.errorBoundary__eyebrow {
+  margin: 0 0 12px;
+  color: #ff8b8b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.errorBoundary__title {
+  margin: 0;
+  font-size: clamp(28px, 6vw, 42px);
+  line-height: 1.05;
+}
+
+.errorBoundary__text {
+  margin: 18px 0 28px;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.5;
+}
+
+.errorBoundary__button {
+  padding: 13px 20px;
+  border: 0;
+  border-radius: 10px;
+  background: #fff;
+  color: #181011;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.errorBoundary__button:hover {
+  background: #ffd7d7;
+}
