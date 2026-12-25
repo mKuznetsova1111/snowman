@@ -1,20 +1,31 @@
 import * as PIXI from "pixi.js";
+import React, {useState} from "react";
 
 export function createSnowball({snowArea, app}) {
   if (!app || !snowArea) return;
+  let currentBall = null;
+  let pressState = null;
+  let lastBallPos = null;
 
   const snowballs = [];
 
-  let activeSnowball = null;
-  let dragMode = null;
-  let lastPosition = null;
-  let dragOffset = null;
-
   const minRadius = 12;
-  const growth = 0.08;
+  const growth = 0.01;
 
   const isInsideSnow = ({x, y}) =>
     x >= snowArea.x && x <= snowArea.x + snowArea.width && y >= snowArea.y && y <= snowArea.y + snowArea.height;
+
+  const getBallAtPosition = ({x, y}) =>
+    snowballs.find(({pos, radius}) => {
+      const dx = x - pos.x;
+      const dy = y - pos.y;
+      return Math.hypot(dx, dy) <= radius;
+    });
+
+  const redrawBall = target => {
+    target.ball.clear();
+    target.ball.circle(0, 0, target.radius).fill(0xffffff);
+  };
 
   const createBall = position => {
     const ball = new PIXI.Graphics();
@@ -23,62 +34,55 @@ export function createSnowball({snowArea, app}) {
     ball.position.copyFrom(position);
     ball.circle(0, 0, ball.radius).fill(0xffffff);
 
-    snowballs.push(ball);
+    const snowball = {ball: ball, pos: position.clone(), radius: minRadius};
+    snowballs.push(snowball);
     app.stage.addChild(ball);
 
-    return ball;
+    return snowball;
   };
 
-  const onPointerDown = event => {
-    // right
+  const onPress = event => {
+    const targetBall = getBallAtPosition(event.global);
+
     if (event.button === 2) {
+      // right
       if (!isInsideSnow(event.global)) return;
 
-      activeSnowball = createBall(event.global);
-      dragMode = "create";
-      lastPosition = event.global.clone();
-    }
+      currentBall = targetBall || createBall(event.global);
+      lastBallPos = event.global.clone();
+      pressState = "create";
+    } else {
+      // left
+      if (!targetBall) return;
 
-    // left
-    if (event.button === 0) {
-      activeSnowball = [...snowballs].reverse().find(ball => ball.containsPoint(event.global));
-
-      if (!activeSnowball) return;
-
-      dragMode = "move";
-
-      dragOffset = {
-        x: activeSnowball.x - event.global.x,
-        y: activeSnowball.y - event.global.y,
-      };
+      currentBall = targetBall;
+      pressState = "move";
     }
   };
 
-  const onPointerMove = event => {
-    if (!activeSnowball || !dragMode) return;
+  const onMove = event => {
+    if (!currentBall) return;
 
-    if (dragMode === "create") {
-      const distance = Math.hypot(event.global.x - lastPosition.x, event.global.y - lastPosition.y);
+    currentBall.pos.copyFrom(event.global);
+    currentBall.ball.position.copyFrom(event.global);
+    if (pressState === "create") {
+      // right
+      const distance = isInsideSnow(event.global)
+        ? Math.hypot(event.global.x - lastBallPos.x, event.global.y - lastBallPos.y)
+        : 1;
 
-      activeSnowball.radius += distance * growth;
-
-      activeSnowball.clear();
-      activeSnowball.circle(0, 0, activeSnowball.radius).fill(0xffffff);
-
-      activeSnowball.position.copyFrom(event.global);
-      lastPosition.copyFrom(event.global);
-    }
-
-    if (dragMode === "move") {
-      activeSnowball.position.set(event.global.x + dragOffset.x, event.global.y + dragOffset.y);
+      currentBall.radius += distance * growth;
+      redrawBall(currentBall);
+      lastBallPos.copyFrom(event.global);
+    } else {
+      // left
     }
   };
 
   const stopDragging = () => {
-    activeSnowball = null;
-    dragMode = null;
-    lastPosition = null;
-    dragOffset = null;
+    currentBall = null;
+    pressState = null;
+    lastBallPos = null;
   };
 
   const onContextMenu = event => event.preventDefault();
@@ -86,20 +90,20 @@ export function createSnowball({snowArea, app}) {
   app.stage.eventMode = "static";
   app.stage.hitArea = app.screen;
 
-  app.stage.on("pointerdown", onPointerDown);
-  app.stage.on("globalpointermove", onPointerMove);
-  app.stage.on("pointerup", stopDragging);
+  app?.stage?.on("pointerdown", onPress);
+  app?.stage?.on("globalpointermove", onMove);
+  app?.stage?.on("pointerup", stopDragging);
   app.stage.on("pointerupoutside", stopDragging);
 
-  app.canvas.addEventListener("contextmenu", onContextMenu);
+  app?.canvas?.addEventListener("contextmenu", onContextMenu);
 
   return () => {
-    app.stage.off("pointerdown", onPointerDown);
-    app.stage.off("globalpointermove", onPointerMove);
-    app.stage.off("pointerup", stopDragging);
+    app?.stage?.off("pointerdown", onPress);
+    app?.stage?.off("globalpointermove", onMove);
+    app?.stage?.off("pointerup", stopDragging);
     app.stage.off("pointerupoutside", stopDragging);
 
-    app.canvas.removeEventListener("contextmenu", onContextMenu);
+    app?.canvas?.removeEventListener("contextmenu", onContextMenu);
 
     snowballs.forEach(ball => ball.destroy());
   };

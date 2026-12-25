@@ -86,6 +86,7 @@ export function createStage({appRef, onSnowArea, setApp}) {
       hand.anchor.set(0.1, 0.1);
       hand.scale.set(0.5);
       hand.position.set(0, 0);
+      hand.zIndex = 999;
 
       app.stage.addChild(hand);
 
